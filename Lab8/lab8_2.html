@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 8 Task 2</title>
+    
+    <script src="jquery.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $("#darkMode").click(function () {
+                $("body").css("background-color", "#000");
+                $("body").css("color", "#fff");
+                $("#light").prop("src", "light on.jpeg"); 
+            });
+
+            $("#lightMode").click(function () {
+                $("body").css("background-color", "#fff");
+                $("body").css("color", "#000");
+                $("#light").prop("src", "light off.jpg");
+            });
+
+            $("#blueTheme").click(function () {
+                $("body").css("background-color", "lightblue");
+                $("body").css("color", "darkblue");
+            });
+
+            $("h1").mouseover(function () {
+                $(this).css("font-size", "48px");
+            });
+
+            $("h1").mouseleave(function () {
+                $(this).css("font-size", "32px"); 
+            });
+        });
+    </script>
+</head>
+<body id="bd">
+    <h1>Dynamic Theme Website</h1>
+    
+    <button id="darkMode">Dark Mode</button>
+    <button id="lightMode">Light Mode</button>
+    <button id="blueTheme">Blue Theme</button>
+    
+    <hr />
+
+    <img style="width: 150px" src="light off.jpg" id="light" alt="Bulb" />
+    <img style="width: 400px" src="uet.jpeg" id="uet" alt="University" />
+
+    <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Laborum aperiam 
+        rerum doloremque maxime mollitia debitis maiores itaque asperiores, 
+        suscipit odit sapiente? Facere veritatis ipsam, sit quas maiores nihil 
+        corporis laudantium! Fugit voluptatibus architecto a suscipit cupiditate 
+        facilis repellat sequi amet.
+    </p>
+
+</body>
+</html>

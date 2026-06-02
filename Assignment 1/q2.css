@@ -1,0 +1,19 @@
+button:hover {
+    background-color: lightblue;
+}
+
+a:active {
+    color: red;
+}
+
+input:focus {
+    border: 2px solid green;
+}
+
+a:visited {
+    color: purple;
+}
+button:disabled {
+    background-color: gray;
+    cursor: not-allowed;
+}

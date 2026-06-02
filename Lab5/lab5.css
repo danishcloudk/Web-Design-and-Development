@@ -1,0 +1,29 @@
+body {
+  background-color: #f8f9fa;
+}
+
+.header-bg {
+  background-color: #070808;
+}
+
+.carousel-caption h1, 
+.carousel-caption p {
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.6);
+}
+
+.ad-box {
+  background-color: #e9ecef;
+  border-radius: 0.25rem;
+  color: #495057;
+  font-size: 0.9rem;
+}
+
+footer {
+  background-color: #343a40;
+  color: #fff;
+  padding: 2rem 0;
+  text-align: center;
+}
+h5 {
+  font-weight: bold;
+}

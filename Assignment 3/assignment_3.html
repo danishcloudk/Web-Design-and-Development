@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assignment 3 23MDBCS448</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #0d3d40;
+    --green-mid: #0e6b72;
+    --green-light: #2ab3bd;
+    --gold: #17a8b4;
+    --gold-light: #a8e4e8;
+    --cream: #f0fbfc;
+    --cream-dark: #d9f3f5;
+    --text-dark: #0a2a2d;
+    --text-mid: #2d5f63;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  header {
+    background: linear-gradient(135deg, var(--green-dark) 0%, #061f21 60%, #0d3d40 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(23,168,180,0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(42,179,189,0.08) 0%, transparent 40%);
+    pointer-events: none;
+  }
+  header::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 6px;
+    background: repeating-linear-gradient(90deg, var(--gold) 0px, var(--gold) 20px, transparent 20px, transparent 30px);
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 60px;
+    border-bottom: 1px solid rgba(23,168,180,0.25);
+  }
+  .nav-logo {
+    font-family: 'Amiri', serif;
+    color: var(--gold);
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+  }
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color .3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+    padding: 80px 60px 100px;
+    min-height: 420px;
+  }
+  .hero-english { }
+  .hero-subtitle {
+    font-size: 0.8rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2rem;
+    line-height: 1.2;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+  .hero-title span { color: var(--gold); font-style: italic; }
+  .hero-desc {
+    color: rgba(255,255,255,0.65);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 420px;
+    margin-bottom: 32px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 10px 20px;
+    border-radius: 40px;
+  }
+  .hero-badge span { color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; }
+
+  .hero-urdu {
+    text-align: right;
+    direction: rtl;
+    font-family: 'Amiri', serif;
+  }
+  .hero-urdu .urdu-title {
+    font-size: 2.2rem;
+    color: var(--gold);
+    margin-bottom: 14px;
+    line-height: 1.6;
+  }
+  .hero-urdu .urdu-desc {
+    color: rgba(255,255,255,0.7);
+    font-size: 1.1rem;
+    line-height: 2;
+  }
+
+  .stats-bar {
+    background: var(--green-mid);
+    display: flex;
+    justify-content: center;
+    gap: 0;
+  }
+  .stat-item {
+    flex: 1; max-width: 220px;
+    padding: 22px 20px;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.15);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--white);
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+  }
+
+  section { padding: 80px 60px; }
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--green-dark);
+    margin-bottom: 16px;
+  }
+  .gold-line {
+    width: 60px; height: 3px;
+    background: var(--gold);
+    margin-bottom: 36px;
+  }
+
+  #founder {
+    background: var(--white);
+  }
+  .founder-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .founder-card {
+    background: var(--green-dark);
+    border-radius: 12px;
+    padding: 40px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .founder-card::before {
+    content: '';
+    position: absolute; top: -40px; right: -40px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.1);
+  }
+  .founder-avatar {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--green-light) 0%, #0a5c63 100%);
+    margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--white);
+    font-weight: 700;
+  }
+  .founder-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .founder-title-text {
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  .founder-edu h4 {
+    color: var(--gold-light);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .edu-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    color: rgba(255,255,255,0.75);
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+    text-align: left;
+  }
+  .edu-item::before {
+    content: '◆';
+    color: var(--gold);
+    font-size: 0.5rem;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  .founder-message blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--text-mid);
+    line-height: 1.85;
+    border-left: 3px solid var(--gold);
+    padding-left: 24px;
+    margin-bottom: 24px;
+  }
+  .founder-message p {
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+  }
+
+  #announcement {
+    background: var(--cream-dark);
+  }
+  .announcement-inner {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.06);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .ann-english { padding: 50px; border-right: 2px solid var(--cream-dark); }
+  .ann-urdu {
+    padding: 50px;
+    direction: rtl;
+    font-family: 'Amiri', serif;
+    text-align: right;
+    background: var(--green-dark);
+    color: var(--white);
+  }
+  .ann-urdu .section-label { color: var(--gold-light); }
+  .ann-urdu .section-title { color: var(--gold); font-size: 1.8rem; }
+  .ann-urdu .gold-line { background: var(--gold-light); }
+  .ann-urdu p { line-height: 2.2; font-size: 1.05rem; color: rgba(255,255,255,0.85); margin-bottom: 14px; }
+
+  .timings-box {
+    background: var(--green-dark);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-top: 28px;
+    color: var(--white);
+  }
+  .timings-box h4 {
+    color: var(--gold);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .timing-row {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 10px; font-size: 0.9rem;
+  }
+  .timing-icon { font-size: 1rem; }
+  .ann-english p { color: var(--text-mid); line-height: 1.8; font-size: 0.95rem; margin-bottom: 14px; }
+
+  /* ── COURSES ── */
+  #courses { background: var(--white); }
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .course-card {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    transition: transform .3s, box-shadow .3s;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+  .course-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+  }
+  .course-header {
+    background: var(--green-mid);
+    padding: 28px 28px 20px;
+    position: relative;
+  }
+  .course-header.gold { background: var(--gold); }
+  .course-header.dark { background: var(--green-dark); }
+  .course-num {
+    position: absolute; top: 16px; right: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: rgba(255,255,255,0.12);
+    font-weight: 700;
+    line-height: 1;
+  }
+  .course-icon { font-size: 2rem; margin-bottom: 10px; }
+  .course-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .course-header.gold .course-name { color: var(--green-dark); }
+  .course-subtitle {
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.7);
+    text-transform: uppercase;
+  }
+  .course-header.gold .course-subtitle { color: rgba(26,58,42,0.7); }
+  .course-body { padding: 24px 28px; }
+  .course-body .urdu-title {
+    font-family: 'Amiri', serif;
+    direction: rtl;
+    text-align: right;
+    font-size: 1.2rem;
+    color: var(--green-dark);
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .year-block { margin-bottom: 14px; }
+  .year-label {
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .year-items {
+    font-family: 'Amiri', serif;
+    direction: rtl;
+    text-align: right;
+    font-size: 0.9rem;
+    color: var(--text-mid);
+    line-height: 1.8;
+  }
+  .subject-list {
+    list-style: none;
+    margin-top: 8px;
+  }
+  .subject-list li {
+    display: flex; align-items: flex-start; gap: 8px;
+    font-family: 'Amiri', serif;
+    direction: rtl;
+    text-align: right;
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    line-height: 1.9;
+    padding: 3px 0;
+  }
+  .subject-list li::before {
+    content: '◆';
+    color: var(--gold);
+    font-size: 0.45rem;
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+
+  .two-col-courses {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-top: 28px;
+  }
+  .mini-course-card {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+  .mini-course-header {
+    padding: 22px 26px;
+    background: var(--green-mid);
+  }
+  .mini-course-header.alt { background: #0a7f8a; }
+  .mini-course-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--white);
+  }
+  .mini-course-header .urdu-h {
+    font-family: 'Amiri', serif;
+    direction: rtl;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.75);
+    margin-top: 4px;
+  }
+  .mini-course-body { padding: 22px 26px; }
+  .subject-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .subject-chip {
+    background: var(--cream-dark);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-family: 'Amiri', serif;
+    direction: rtl;
+    text-align: right;
+    font-size: 0.9rem;
+    color: var(--green-dark);
+    line-height: 1.5;
+  }
+  .chip-en {
+    font-family: 'Lato', sans-serif;
+    direction: ltr;
+    text-align: left;
+    font-size: 0.75rem;
+    color: var(--green-mid);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+  }
+
+  .vacation-banner {
+    background: linear-gradient(135deg, var(--green-dark), #061f21);
+    border-radius: 12px;
+    padding: 36px 48px;
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    color: var(--white);
+  }
+  .vacation-icon { font-size: 3rem; flex-shrink: 0; }
+  .vacation-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .vacation-text .urdu-vac {
+    font-family: 'Amiri', serif;
+    direction: rtl;
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.8;
+  }
+  .vacation-text p { color: rgba(255,255,255,0.65); font-size: 0.9rem; margin-top: 6px; }
+
+  #contact {
+    background: var(--green-dark);
+    padding: 80px 60px;
+  }
+  #contact .section-label { color: var(--gold-light); }
+  #contact .section-title { color: var(--white); }
+  #contact .gold-line { background: var(--gold); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 16px;
+  }
+  .contact-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(23,168,180,0.25);
+    border-radius: 12px;
+    padding: 32px 28px;
+    transition: background .3s;
+  }
+  .contact-card:hover { background: rgba(255,255,255,0.1); }
+  .contact-icon { font-size: 1.8rem; margin-bottom: 14px; }
+  .contact-type {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .contact-value {
+    color: var(--white);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  footer {
+    background: #051518;
+    padding: 24px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(23,168,180,0.15);
+  }
+  footer .footer-logo {
+    font-family: 'Amiri', serif;
+    color: var(--gold);
+    font-size: 1.1rem;
+  }
+  footer p {
+    color: rgba(255,255,255,0.35);
+    font-size: 0.8rem;
+    text-align: center;
+  }
+  footer .urdu-footer {
+    font-family: 'Amiri', serif;
+    direction: rtl;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 900px) {
+    nav, section, #contact, footer { padding-left: 24px; padding-right: 24px; }
+    .hero { grid-template-columns: 1fr; padding: 50px 24px 70px; gap: 40px; }
+    .hero-urdu { text-align: left; direction: ltr; }
+    .hero-title { font-size: 2.2rem; }
+    .founder-grid, .announcement-inner, .courses-grid, .two-col-courses,
+    .contact-grid { grid-template-columns: 1fr; }
+    .ann-urdu { direction: rtl; }
+    .vacation-banner { flex-direction: column; gap: 20px; padding: 28px; }
+    .subject-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="nav-logo">المدرسة الإسلامية للبنات</div>
+    <ul class="nav-links">
+      <li><a href="#founder">Founder</a></li>
+      <li><a href="#announcement">About</a></li>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-english">
+      <p class="hero-subtitle">Est. 2021 · Khyber Pakhtunkhwa</p>
+      <h1 class="hero-title">Islamic <span>Education</span><br>for Women</h1>
+      <p class="hero-desc">A centre of authentic Islamic learning where young women grow in knowledge, character, and confidence — guided by the timeless teachings of Islam.</p>
+      <div class="hero-badge">
+        <span>📍 Khyber Pakhtunkhwa, Pakistan</span>
+      </div>
+    </div>
+
+    <div class="hero-urdu">
+      <p class="urdu-title">مدرسہ اسلامیہ للبنات</p>
+      <p class="urdu-desc">
+        یہ مدرسہ ۲۰۲۱ء میں قائم کیا گیا تاکہ طالبات کو معیاری دینی تعلیم اور اخلاقی تربیت فراہم کی جا سکے۔
+        <br><br>
+        ہمارا مقصد علم، کردار اور اعتماد کے ساتھ نئی نسل کی تربیت کرنا ہے۔
+      </p>
+    </div>
+  </div>
+</header>
+
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-num">2021</span>
+    <span class="stat-label">Established</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">38+</span>
+    <span class="stat-label">Students Enrolled</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">8</span>
+    <span class="stat-label">Qualified Muallimat</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">5</span>
+    <span class="stat-label">Courses Offered</span>
+  </div>
+</div>
+
+<section id="founder">
+  <p class="section-label">Leadership</p>
+  <h2 class="section-title">Message from the Founder</h2>
+  <div class="gold-line"></div>
+
+  <div class="founder-grid">
+    <div class="founder-card">
+      <div class="founder-avatar">M</div>
+      <div class="founder-name">Molana XYZ</div>
+      <div class="founder-title-text">PhD Scholar & Alim-e-Deen</div>
+
+      <div class="founder-edu">
+        <h4>Educational Background</h4>
+        <div class="edu-item">Hifz-e-Quran (1996)</div>
+        <div class="edu-item">Dars-e-Nizami – 8 Years (2000–2011)</div>
+        <div class="edu-item">Bachelor's Degree (2003)</div>
+        <div class="edu-item">PhD in Islamic Studies (2025)</div>
+      </div>
+      <div class="founder-edu" style="margin-top:20px">
+        <h4>Professional Experience</h4>
+        <div class="edu-item">Teaching & Academic Experience (since 2014)</div>
+      </div>
+    </div>
+
+    <div class="founder-message">
+      <blockquote>
+        "In the name of Allah, the Most Gracious, the Most Merciful."
+      </blockquote>
+      <p>This Madrassa was established in 2021 with the purpose of providing quality Islamic education and strong moral training for female students. Our goal is to help young women grow in knowledge, character, and confidence, guided by the teachings of Islam.</p>
+      <p>We encourage our students to learn with sincerity, respect, and dedication. Along with Islamic knowledge, we also focus on good manners, responsibility, and preparing students to become positive members of society.</p>
+      <p style="font-family:'Amiri',serif; direction:rtl; text-align:right; font-size:1.05rem; line-height:2; color:#0e6b72; margin-top:24px;">
+        ہم اپنے طلبہ کو خلوص، احترام اور لگن کے ساتھ سیکھنے کی ترغیب دیتے ہیں۔ اللہ تعالیٰ ہمارے تمام طلباء کو برکت عطا فرمائے، انہیں صراطِ مستقیم پر گامزن رکھے اور ان کی کوششوں کو قبول فرمائے۔ آمین۔
+      </p>
+      <p style="margin-top:20px; font-size:0.85rem; color:#888; letter-spacing:1px;">— Molana XYZ, Founder</p>
+    </div>
+  </div>
+</section>
+
+<section id="announcement" style="padding-top:0; padding-bottom:80px; background:var(--cream-dark);">
+  <div style="padding-top:80px;">
+    <p class="section-label">📢 Announcement</p>
+    <h2 class="section-title">About the Madrassa</h2>
+    <div class="gold-line"></div>
+  </div>
+
+  <div class="announcement-inner">
+    <div class="ann-english">
+      <p>We are pleased to announce that our Madrassa is fully equipped with a highly qualified teaching faculty consisting of <strong>8 experienced Muallimat</strong>, who possess strong educational expertise in Islamic studies.</p>
+      <p>Through their dedicated teaching, students are provided with valuable and authentic Islamic education, focusing on knowledge, character building, and moral development.</p>
+      <p>At present, more than <strong>38 students</strong> are enrolled and actively benefiting from this structured learning environment.</p>
+      <p>Our goal is to help students grow in Islamic knowledge and character so they can become responsible and confident members of society.</p>
+      <p><em>May Allah bless this effort and make it a source of continuous reward. Ameen.</em></p>
+
+      <div class="timings-box">
+        <h4>📌 Class Timings</h4>
+        <div class="timing-row"><span class="timing-icon">🕗</span><span>8:00 AM – 1:00 PM (Mon–Thu, Sat)</span></div>
+        <div class="timing-row"><span class="timing-icon">📅</span><span>Friday: Off</span></div>
+      </div>
+    </div>
+
+    <div class="ann-urdu">
+      <p class="section-label">اعلان</p>
+      <h3 class="section-title">مدرسے کے بارے میں</h3>
+      <div class="gold-line" style="margin-right:0; margin-left:auto;"></div>
+      <p>ہمیں یہ اعلان کرتے ہوئے خوشی ہو رہی ہے کہ ہمارا مدرسہ <strong style="color:var(--gold)">۸ تجربہ کار معلمات</strong> پر مشتمل ایک انتہائی اہل تدریسی عملے سے مکمل طور پر آراستہ ہے۔</p>
+      <p>اس وقت <strong style="color:var(--gold)">۳۸ سے زائد طالبات</strong> داخل ہیں اور اس منظم تعلیمی ماحول سے بھرپور فائدہ اٹھا رہی ہیں۔</p>
+      <p>ہمارا مقصد طلباء کو اسلامی علم اور کردار میں ترقی دلانا ہے تاکہ وہ معاشرے کے ذمہ دار اور خودمختار افراد بن سکیں۔</p>
+      <p><em>اللہ تعالیٰ اس کوشش کو برکت دے اور اسے صدقۂ جاریہ بنائے۔ آمین۔</em></p>
+      <div style="margin-top:24px; background:rgba(23,168,180,0.15); border:1px solid rgba(23,168,180,0.3); border-radius:8px; padding:18px 20px;">
+        <div style="color:var(--gold); font-size:0.8rem; letter-spacing:1px; margin-bottom:10px;">اوقاتِ تعلیم</div>
+        <div style="font-size:1rem; line-height:2;">🕗 صبح ۸:۰۰ بجے سے دوپہر ۱:۰۰ بجے تک<br>📅 جمعہ: چھٹی</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="courses">
+  <p class="section-label">Curriculum</p>
+  <h2 class="section-title">Our Courses</h2>
+  <div class="gold-line"></div>
+
+  <div class="course-card" style="margin-bottom:28px;">
+    <div class="course-header dark" style="padding:32px 40px;">
+      <div class="course-num">6</div>
+      <div class="course-icon">📖</div>
+      <div class="course-name" style="font-size:1.5rem;">Dars-e-Nizami — 6-Year Alima Course</div>
+      <div class="course-subtitle">درسِ نظامی (۶ سالہ عالمہ کورس)</div>
+    </div>
+    <div class="course-body" style="padding:36px 40px;">
+      <p style="color:var(--text-mid); line-height:1.8; margin-bottom:28px; font-size:0.95rem;">
+        This comprehensive course is designed to train female students into complete Islamic scholars (Alima), with special focus on depth of religious sciences and research.
+      </p>
+
+      <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:20px;">
+        <div class="year-block">
+          <div class="year-label">Year 1–2 · ابتدائی مرحلہ</div>
+          <ul class="subject-list">
+            <li>عربی زبان کی بنیاد (نحو و صرف)</li>
+            <li>بنیادی دینی مضامین</li>
+            <li>فقہ اور منطق</li>
+            <li>ترجمۂ قرآن کا آغاز</li>
+          </ul>
+        </div>
+        <div class="year-block">
+          <div class="year-label">Year 3–4 · درمیانی مرحلہ</div>
+          <ul class="subject-list">
+            <li>عربی گرامر اعلیٰ (نحو و صرف)</li>
+            <li>اصولِ فقہ</li>
+            <li>تفسیر القرآن</li>
+            <li>علمی و تحقیقی مطالعہ</li>
+            <li>علم العقائد</li>
+          </ul>
+        </div>
+        <div class="year-block">
+          <div class="year-label">Year 5 · پنجم</div>
+          <ul class="subject-list">
+            <li>فقہ</li>
+            <li>تفسیر بالتفصیل</li>
+            <li>احادیثِ مبارکہ کا مطالعہ</li>
+          </ul>
+        </div>
+        <div class="year-block">
+          <div class="year-label">Year 6 · ششم — صحاحِ ستہ</div>
+          <ul class="subject-list">
+            <li>صحیح بخاری</li>
+            <li>صحیح مسلم</li>
+            <li>سنن ابی داؤد</li>
+            <li>جامع ترمذی</li>
+            <li>حدیث کی تشریح اور تحقیق</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col-courses">
+
+    <div class="mini-course-card">
+      <div class="mini-course-header">
+        <h3>Daily Curriculum (Taleem-ul-Baligh)</h3>
+        <div class="urdu-h">روزانہ نصاب (تعلیم البالغہ)</div>
+      </div>
+      <div class="mini-course-body">
+        <div class="subject-grid">
+          <div class="subject-chip">
+            <div class="chip-en">1. Quran Translation</div>
+            ترجمۂ قرآن — روزانہ منتخب آیات کا ترجمہ
+          </div>
+          <div class="subject-chip">
+            <div class="chip-en">2. Tafseer</div>
+            تفسیرِ قرآن — آیات کی تفصیلی تشریح، شانِ نزول
+          </div>
+          <div class="subject-chip">
+            <div class="chip-en">3. Nazira-e-Quran</div>
+            نظرِ قرآن — روزانہ تلاوت کی مشق، روانی
+          </div>
+          <div class="subject-chip">
+            <div class="chip-en">4. Tajweed</div>
+            تجوید — مخارج الحروف، غنہ، مد، وقف
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mini-course-card">
+      <div class="mini-course-header alt">
+        <h3>40-Day Short Course</h3>
+        <div class="urdu-h">۴۰ روزہ مختصر کورس</div>
+      </div>
+      <div class="mini-course-body">
+        <p style="font-size:0.85rem; color:var(--text-mid); margin-bottom:16px; font-family:'Amiri',serif; direction:rtl; text-align:right; line-height:1.8;">یہ مختصر کورس طالبات کے لیے تیار کیا گیا ہے تاکہ وہ چھٹیوں میں دینی علوم کو بہتر انداز میں سیکھ سکیں۔</p>
+        <div class="subject-grid">
+          <div class="subject-chip">
+            <div class="chip-en">1. Aqaid (Beliefs)</div>
+            عقائد — توحید، رسالت، شرک سے بچاؤ
+          </div>
+          <div class="subject-chip">
+            <div class="chip-en">2. Arabic Grammar</div>
+            عربی گرامر — نحو و صرف کی بنیادی مشق
+          </div>
+          <div class="subject-chip">
+            <div class="chip-en">3. Daily Arabic Conversation</div>
+            روزانہ عربی بول چال — سلام، تعارف، گفتگو
+          </div>
+          <div class="subject-chip">
+            <div class="chip-en">4. Fiqh (Women's Issues)</div>
+            فقہ — طہارت، نماز، حیض، روزے کے مسائل
+          </div>
+          <div class="subject-chip" style="grid-column:1/-1;">
+            <div class="chip-en">5. Tajweed</div>
+            تجوید — مخارج الحروف، صحیح تلاوت، وقف و مد
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vacation-banner">
+    <div class="vacation-icon">🌙</div>
+    <div class="vacation-text">
+      <h3>Annual Vacation Special Course (2 Months)</h3>
+      <p>Sha'ban & Ramadan al-Mubarak — Available at two levels for all students</p>
+      <div class="urdu-vac">
+        سالانہ تعطیلات (۲ ماہ کا خصوصی کورس) — شعبان اور رمضان المبارک
+        <br>
+        <strong style="color:var(--gold);">۱) دورِ تفسیر</strong> — عام لوگوں کے لیے: قرآنِ مجید کی آسان اور سادہ تفسیر
+        <br>
+        <strong style="color:var(--gold);">۲) صرف و نحو</strong> — مدرسے کی طالبات اور معلمات کے لیے: گرامر کی بنیادی و اعلیٰ مشق
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <p class="section-label">Get in Touch</p>
+  <h2 class="section-title">Contact Us</h2>
+  <div class="gold-line"></div>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="contact-icon">📞</div>
+      <div class="contact-type">Phone</div>
+      <div class="contact-value">xyz</div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">✉️</div>
+      <div class="contact-type">Email</div>
+      <div class="contact-value">xyz@gmail.com</div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">📍</div>
+      <div class="contact-type">Address</div>
+      <div class="contact-value">xyz, Khyber Pakhtunkhwa, Pakistan</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">مدرسہ اسلامیہ للبنات</div>
+  <p>© 2025 Madrassa Islamia lil-Banat · Est. 2021 · Khyber Pakhtunkhwa, Pakistan</p>
+  <div class="urdu-footer">جزاکم اللہ خیراً</div>
+</footer>
+
+</body>
+</html>

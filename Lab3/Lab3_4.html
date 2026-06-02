@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 3.4</title>
+</head>
+<body>
+
+    <h1>Travel reservation form</h1>
+    <p><strong>* denotes mandatory</strong></p>
+
+    <form>
+        <label for="full-name">Full name*:</label><br>
+        <input type="text" id="full-name" placeholder="FirstName LastName" required><br><br>
+
+        <label for="email">Email address*:</label><br>
+        <input type="email" id="email" placeholder="EMAIL_ADDRESS" required><br><br>
+
+        <label for="package">Select Tour Package* :</label><br>
+        <select id="package" required>
+            <option value="goa">Goa</option>
+            <option value="kashmir">Kashmir</option>
+            <option value="murree">Murree</option>
+        </select><br><br>
+
+        <label for="arrival-date">Arrival date*:</label><br>
+        <input type="text" id="arrival-date" placeholder="m/d/y" required><br><br>
+
+        <label for="persons">Number of persons*:</label><br>
+        <input type="text" id="persons" placeholder="UNKNOWN_TYPE" required><br><br>
+
+        <label>What would you want to avail?*</label><br>
+        Boarding <input type="checkbox" name="avail" value="boarding"> 
+        Fooding <input type="checkbox" name="avail" value="fooding"> 
+        Sight seeing <input type="checkbox" name="avail" value="sightseeing"><br><br>
+
+        <label for="coupon">Discount Coupon code:</label><br>
+        <input type="text" id="coupon" placeholder="UNKNOWN_TYPE"><br><br>
+
+        <label>Terms and conditions*</label><br>
+        <input type="radio" name="terms" value="agree" required> I agree 
+        <input type="radio" name="terms" value="disagree"> I disagree <br><br>
+
+        <button type="submit">Complete reservation</button>
+    </form>
+
+    <br>
+
+    <div>
+       <iframe width="560" height="315" src="https://www.youtube.com/embed/otfaGjPt158?si=ko5v9u9IP-o-n_ez" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+
+</body>
+</html>

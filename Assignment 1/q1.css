@@ -1,0 +1,15 @@
+.container p {
+    color: blue;
+}
+
+.container > p {
+    font-weight: bold;
+}
+
+h1 + p {
+    color: red;
+}
+
+h1 ~ p {
+    font-size: 18px;
+}

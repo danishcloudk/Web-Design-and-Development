@@ -1,0 +1,102 @@
+<html>
+<head>
+    <title>Lab 7 - Task 2</title>
+    <script>
+        function validateForm() {
+            var name = document.getElementById("name");
+            var email = document.getElementById("email");
+            var pass = document.getElementById("pass");
+            var cpass = document.getElementById("cpass");
+            var age = document.getElementById("age");
+            var form = document.getElementById("regForm");
+
+            name.style.border = "";
+            email.style.border = "";
+            pass.style.border = "";
+            cpass.style.border = "";
+            age.style.border = "";
+
+            if (name.value == "") {
+                alert("Name cannot be empty");
+                name.style.border = "2px solid red";
+                return false;
+            } 
+            else if (email.value.indexOf("@") == -1 || email.value.indexOf(".") == -1) {
+                alert("Email must contain @ and .");
+                email.style.border = "2px solid red";
+                return false;
+            } 
+            else if (pass.value.length < 8) {
+                alert("Password must be at least 8 characters");
+                pass.style.border = "2px solid red";
+                return false;
+            } 
+            else if (pass.value != cpass.value) {
+                alert("Passwords do not match");
+                cpass.style.border = "2px solid red";
+                return false;
+            } 
+            else if (age.value < 18 || age.value > 40) {
+                alert("Age must be between 18 and 40");
+                age.style.border = "2px solid red";
+                return false;
+            } 
+            else {
+                alert("Success!");
+                form.style.backgroundColor = "lightgreen";
+                return false; 
+            }
+        }
+    </script>
+</head>
+<body>
+    <h2>Student Registration Form</h2>
+    <form id="regForm" onsubmit="return validateForm()">
+        <table border="0">
+            <tr>
+                <td>Full Name:</td>
+                <td><input type="text" id="name"></td>
+            </tr>
+            <tr>
+                <td>Email Address:</td>
+                <td><input type="text" id="email"></td>
+            </tr>
+            <tr>
+                <td>Password:</td>
+                <td><input type="password" id="pass"></td>
+            </tr>
+            <tr>
+                <td>Confirm Password:</td>
+                <td><input type="password" id="cpass"></td>
+            </tr>
+            <tr>
+                <td>Age:</td>
+                <td><input type="number" id="age"></td>
+            </tr>
+            <tr>
+                <td>Gender:</td>
+                <td>
+                    <input type="radio" name="g"> Male
+                    <input type="radio" name="g"> Female
+                </td>
+            </tr>
+            <tr>
+                <td>Department:</td>
+                <td>
+                    <select id="dept">
+                        <option>Computer Science</option>
+                        <option>Software Engineering</option>
+                        <option>Electrical Engineering</option>
+                        <option>Mechanical Engineering</option>
+                        <option>Civil Engineering</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td></td>
+                <td><input type="submit" value="Submit"></td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html>

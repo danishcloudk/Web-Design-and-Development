@@ -1,0 +1,18 @@
+p::first-letter {
+    font-size: 30px;
+    color: blue;
+}
+
+p::first-line {
+    font-weight: bold;
+}
+
+h2::before {
+    content: "★ ";
+    color: red;
+}
+
+h2::after {
+    content: " ✔";
+    color: green;
+}

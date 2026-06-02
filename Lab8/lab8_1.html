@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 8 Task 1 </title>
+    
+    <script src="jquery.js"></script>
+    
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $("p").click(function() {
+                $(this).hide();
+            });
+
+            $("#showAll").click(function() {
+                $("p").show();
+            });
+
+            $("#changeStyle").click(function() {
+                $("p").css("background-color", "yellow");
+                $("p").css("color", "black"); 
+            });
+        });
+    </script>
+
+    <style>
+        p {
+            padding: 10px;
+            border: 1px solid #ccc;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h2>Click any paragraph below to hide it</h2>
+    
+    <p>This is the first paragraph. Click on me to hide.</p>
+    <p>This is the second paragraph. I will also disappear if clicked.</p>
+    <p>This is the third paragraph. Try clicking me too.</p>
+
+    <hr />
+    
+    <button id="showAll">Show All</button>
+    <button id="changeStyle">Change Style</button>
+</body>
+</html>

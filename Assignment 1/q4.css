@@ -1,0 +1,17 @@
+.card {
+    padding: 20px;
+    background-color: lightcoral;
+    text-align: center;
+}
+@media screen and (min-width: 768px) {
+    .card {
+        background-color: lightblue;
+        border: 5px solid navy;
+    }
+
+    .message::after {
+        content: " - Wait, now it's a Desktop Screen!";
+        display: block;
+        font-weight: bold;
+    }
+}

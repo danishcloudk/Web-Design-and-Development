@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 2 Task 1</title>
+</head>
+<body>
+    <center>
+    <table border="">
+        <thead>
+            <th colspan="6">My tech stock picks</th>
+        </thead>
+        <tbody>
+            <tr>
+                <td>NAME</td>
+                <td>SYMBOL</td>
+                <td>CURRENT</td>
+                <td>52WK HI</td>
+                <td>52WK LO</td>
+                <td>P/E RATIO</td>
+            </tr>
+            <tr>
+                <td>Microsoft</td>
+                <td>MISFT</td>
+                <td>86.3/8</td>
+                <td>119.15/16</td>
+                <td>75.1/2</td>
+                <td>56.09</td>
+            </tr>
+              <tr>
+                <td>Cisco Systems</td>
+                <td>CSCO/td>
+                <td>72-1/8</td>
+                <td>82</td>
+                <td>24-13/16</td>
+                <td>400.69</td>
+            </tr>
+              <tr>
+                <td>America Online</td>
+                <td>AOL</td>
+                <td>63</td>
+                <td>95-13/16</td>
+                <td>38-15/32</td>
+                <td>350.00</td>
+            </tr>
+              <tr>
+                <td>Qwest Communications</td>
+                <td>Q</td>
+                <td>44.7/16</td>
+                <td>66</td>
+                <td>25-3/4</td>
+                <td>74.06</td>
+            </tr>
+              <tr>
+                <td>Dell Computers</td>
+                <td>DELL</td>
+                <td>53.59/64</td>
+                <td>59.11/16</td>
+                <td>31-3/8</td>
+                <td>86.97</td>
+            </tr>
+        </tbody>
+    </center>
+    </table>
+    <div style="background-color: lightgray; padding: 20px;">
+    <h1 align="center">Registration Form</h1>
+    <form action="service.js" method="post">
+        <table align="center" cellpadding="10">
+            <tr>
+                <td><label for="fname">First Name:</label></td>
+                <td><input type="text" id="fname" name="fname"></td>
+            </tr>
+            <tr>
+                <td><label for="lname">Last Name:</label></td>
+                <td><input type="text" id="lname" name="lname"></td>
+            </tr>
+            <tr>
+                <td><label for="nickname">Nick Name:</label></td>
+                <td><input type="text" id="nickname" name="nickname"></td>
+            </tr>
+            <tr>
+                <td><label for="email">Email:</label></td>
+                <td><input type="email" id="email" name="email"></td>
+            </tr>
+            <tr>
+                <td><label for="password">Password:</label></td>
+                <td><input type="password" id="password" name="password"></td>
+            </tr>
+            <tr>
+                <td><label for="date">Date of Birth:</label></td>
+                <td><input type="date" id="date" name="date"></td>
+            </tr>
+            <tr>
+                <td><label>Gender:</label></td>
+                <td>
+                    <input type="radio" id="male" name="gender" value="male"> <label for="male">male</label>
+                    <input type="radio" id="female" name="gender" value="female"> <label for="female">female</label>
+                    <input type="radio" id="other" name="gender" value="other"> <label for="other">other</label>
+                </td>
+            </tr>
+            <tr>
+                <td><label for="mobile">Mobile Number:</label></td>
+                <td><input type="tel" id="mobile" name="mobile"></td>
+            </tr>
+            <tr>
+                <td><label for="address">Address:</label></td>
+                <td><textarea rows="5" cols="35" id="address" name="address"></textarea></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center">
+                    <input type="submit" id="sub_but" value="submit">
+                    <input type="reset" id="res_but" value="Reset">
+                </td>
+            </tr>
+        </table>
+    </form>
+</div>
+<br>
+<div align="center">
+    <h2>Fresh Fruits</h2>
+    
+    <table width="600" cellpadding="10" cellspacing="0">
+        <tr>
+            <td>
+                It has long been known that a diet that includes at least a few 
+                servings of fresh fruit every day will help keep you healthy, 
+                fit and trim.
+            </td>
+            <td align="right">
+                <img src="images.jpeg" alt="Fresh Fruits" width="200">
+            </td>
+        </tr>
+    </table>
+
+    <p>Here is the same table with the borders turned on...</p>
+
+    <table border="1" width="600" cellpadding="10" cellspacing="0">
+        <tr>
+            <th colspan="2">
+                <h2 style="margin: 0;">Fresh Fruits</h2>
+            </th>
+        </tr>
+        <tr>
+            <td width="60%">
+                It has long been known that a diet that includes at least a few 
+                servings of fresh fruit every day will help keep you healthy, 
+                fit and trim.
+            </td>
+            <td align="center">
+                <img src="images.jpeg" alt="Fresh Fruits" width="200">
+            </td>
+        </tr>
+    </table>
+    
+    <br>
+    <a href="#">VIEW THIS EXAMPLE ON A PAGE BY ITSELF</a>
+    <br><br>
+    <a href="#">Link to question 2</a>
+</div>
+<br>
+</body>
+</html>
